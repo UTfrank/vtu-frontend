@@ -7,6 +7,12 @@ module.exports = {
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
+      fontFamily: {
+        'plusJakartaSans-semibold': ['PlusJakartaSans_600SemiBold'],
+        'plusJakartaSans-bold': ['PlusJakartaSans_700Bold'],
+        'inter-regular': ['Inter_400Regular'],
+        'inter-medium': ['Inter_500Medium'],
+      },
       colors: {
         brand: {
           DEFAULT: '#1D4ED8',

@@ -3,6 +3,7 @@ import { UserProfile, AuthState } from "../types/auth.types";
 
 const initialState: AuthState = {
   user: null,
+  isHydrated: false,
   isAuthenticated: false,
   hasCompletedOnboarding: false,
   hasBiometricEnabled: false,
@@ -12,6 +13,11 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
+    hydrateBootState: (state, action: PayloadAction<{ hasCompletedOnboarding: boolean; isAuthenticated: boolean }>) => {
+      state.hasCompletedOnboarding = action.payload.hasCompletedOnboarding;
+      state.isAuthenticated = action.payload.isAuthenticated;
+      state.isHydrated = true;
+    },
     setSession: (state, action: PayloadAction<UserProfile>) => {
       state.user = action.payload;
       state.isAuthenticated = true;
@@ -29,5 +35,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { setSession, setOnboardingComplete, setBiometricEnabled, logout } = authSlice.actions;
+export const { hydrateBootState, setSession, setOnboardingComplete, setBiometricEnabled, logout } = authSlice.actions;
 export default authSlice.reducer;

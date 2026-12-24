@@ -9,6 +9,7 @@ export interface UserProfile {
 
 export interface AuthState {
   user: UserProfile | null;
+  isHydrated: boolean;
   isAuthenticated: boolean;
   hasCompletedOnboarding: boolean;
   hasBiometricEnabled: boolean;
